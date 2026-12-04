@@ -566,6 +566,15 @@ namespace RealityLog.Recording
             startedMrukCameraRecorder = null;
         }
 
+        private void Update()
+        {
+            if (recording && startedMrukCameraRecorder != null && startedMrukCameraRecorder.HasFailed)
+            {
+                Debug.LogError($"[{Constants.LOG_TAG}] MRUK camera writing failed. Stopping the recording session.");
+                StopRecording();
+            }
+        }
+
         private void Start()
         {
             if (startRecordingOnStart)
