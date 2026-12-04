@@ -27,6 +27,7 @@ namespace RealityLog.Recording
         private bool lastStopSucceeded = true;
 
         public bool IsRecording => recording;
+        public bool HasFailed => frameWriter?.HasFailed == true || !lastStopSucceeded;
 
         public void ApplyConfiguration(RecordingSessionConfig sessionConfig, RecordingSessionPaths sessionPaths)
         {
